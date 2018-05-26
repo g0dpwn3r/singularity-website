@@ -26,8 +26,9 @@
                 <a class="navbar-brand page-scroll" href="#page-top">Wizitwebs</a></div>
             <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
                 <ul class="nav navbar-nav navbar-right">
+                    <li><a class="page-scroll" href="/login">{{__('Login')}}</a></li>
+                    <li><a class="page-scroll" href="/register">{{__('Register')}}</a></li>
                     <li><a class="page-scroll" href="#page-top">{{ __('home.navbar-home') }}</a></li>
-                    <li><a class="page-scroll" href="/register">{{ __('Register') }}</a></li>
                     <li><a class="page-scroll" href="#services">{{ __('home.navbar-service') }}</a></li>
                     <li><a class="page-scroll" href="#port">{{ __('home.mavnar-products') }}</a></li>
                     <li><a class="page-scroll" href="#contact">{{ __('home.navbar-contact') }}</a></li>
