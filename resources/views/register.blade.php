@@ -15,6 +15,7 @@
     <script src="https://use.fontawesome.com/0fe523447a.js"></script>
     <script src="js/modernizr.custom.69142.js"></script>
     <script src="js/bootstrap.min.js" ></script>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     {{ Html::script('js/submitForm.js') }}
 </head>
 <body>

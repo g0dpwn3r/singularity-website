@@ -9,6 +9,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\UserData;
+use Dotenv\Validator;
 use Collective\Html\HtmlFacade;
 use App\Http\Requests\ContactFormRequest;
 use Illuminate\Routing\Redirector;
@@ -25,6 +27,9 @@ class RegisterController extends Controller
     }
 
     public function checkemail(Request $request)    {
-
+        $ud = new UserData();
+        $ud->email = $request->input("email");
+        $data = $ud->checkEmail();
+        print_r($data->email);
     }
 }
