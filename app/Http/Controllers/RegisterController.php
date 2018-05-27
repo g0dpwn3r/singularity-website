@@ -23,13 +23,21 @@ class RegisterController extends Controller
     }
 
     public function register(Request $request)  {
-
+        $ud = new UserData();
+        $ud->email = $request->input('email');
+        $ud->password = $request->input('password');
+        $ud->firstname = $request->input('firstname');
+        $ud->lastname = $request->input('lastname');
+        $ud->midlename = $request->input('midlename');
+        $ud->appversion = $request->input('appversion');
+        $data = $ud->registerUser();
+        echo $data;
     }
 
     public function checkemail(Request $request)    {
         $ud = new UserData();
         $ud->email = $request->input("email");
         $data = $ud->checkEmail();
-        print_r($data->email);
+        echo $data;
     }
 }
