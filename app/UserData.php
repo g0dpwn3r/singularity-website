@@ -4,6 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Http\Request;
 
 class UserData extends Model
 {
@@ -29,10 +30,12 @@ class UserData extends Model
         DB::table('user')->insert(['email' => $this->email, 'password' => $password, 'salt' => $salt]);
     }
 
-    public function login() {
+    public function login(Request $request) {
         $dbData = DB::table('user')->where('email', $this->email)->first();
+        $request->session()->put('id', $dbData->id);
         $dbpassword = $dbData->password;
         $dbsalt = $dbData->salt;
+
 
         if(hash('sha512', $this->password.$dbsalt) == $dbpassword)  {
             return true;
@@ -55,35 +58,19 @@ class UserData extends Model
         return substr($result, -5);
     }
 
-    public function getserial() {
-        $serials = DB::table('serial')->get();
-        $data = "";
-        foreach($serials as $serial)    {
-            $data = $serial->serial;
-        }
-        return $data
+    public function getserial(Request $request) {
+        $id = $request->session()->get('id');
+        $serial = DB::table('serial')->where('id', $id)->value('serial');
+        return $serial;
     }
 
-    public function getUserData()   {
-        $userInfo = DB::table('info')->get();
-        $users = DB::table('user')->get();
-        $email = "";
-        $firstname = "";
-        $lastname = "";
-        $midlename = "";
-        $appversion = "";
-        foreach($users as $user) {
-            $email  = $user->email;
-        }
 
-        foreach($userInfo as $info) {
-            $firstname = $info->firstname;
-            $lastname = $info->lastname;
-            $midlename = $info->midlename;
-            $appversion = $info->appversion;
-        }
-        $data = array($email, $firstname, $lastname, $midlename, $appversion);
-        return $data;
+    public function getUserData(Request $request)   {
+        $id = $request->session()->get('id');
+        $user = DB::table('user')->where('id', $id);
+        $info = DB::table('info')->where('id', $id);
+        return array($user->email, $info->firstname, $info->lastname, $info->midlename, $info->appversion);
+
     }
 
 }

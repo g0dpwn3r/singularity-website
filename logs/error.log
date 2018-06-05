@@ -58,3 +58,5 @@
 [Thu May 31 10:43:47.163290 2018] [ssl:emerg] [pid 11792:tid 756] SSL Library Error: error:140AB18F:SSL routines:SSL_CTX_use_certificate:ee key too small
 [Mon Jun 04 13:18:43.473547 2018] [ssl:emerg] [pid 44544:tid 732] AH02562: Failed to configure certificate singularity.dev:443:0 (with chain), check C:/wamp/bin/apache/apache2.4.33/conf/key/certificate.crt
 [Mon Jun 04 13:18:43.474548 2018] [ssl:emerg] [pid 44544:tid 732] SSL Library Error: error:140AB18F:SSL routines:SSL_CTX_use_certificate:ee key too small
+[Tue Jun 05 16:25:27.416205 2018] [ssl:emerg] [pid 63288:tid 808] AH02562: Failed to configure certificate singularity.dev:443:0 (with chain), check C:/wamp/bin/apache/apache2.4.33/conf/key/certificate.crt
+[Tue Jun 05 16:25:27.417204 2018] [ssl:emerg] [pid 63288:tid 808] SSL Library Error: error:140AB18F:SSL routines:SSL_CTX_use_certificate:ee key too small

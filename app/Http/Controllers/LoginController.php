@@ -12,10 +12,8 @@ use App\UserData;
 class LoginController extends Controller
 {
     public function index(Request $request) {
-        if($request->session()->get('isAuth') == 'true')    {
+        if($request->session()->get('isAuth') == hash( 'sha512','true'))    {
             return view('login', ['profileSwitch' => 'true']);
-        }   elseif($request->session()->get('isAuth') == 'false')   {
-            return view('login', ['profileSwitch' => 'false']);
         }   else    {
             return view('login', ['profileSwitch' => 'false']);
         }
@@ -26,9 +24,9 @@ class LoginController extends Controller
         $ud = new UserData();
         $ud->email = $request->input('email');
         $ud->password = $request->input('password');
-        $ret = $ud->login();
+        $ret = $ud->login($request);
         if($ret == true)    {
-            $request->session()->put('isAuth', 'true');
+            $request->session()->put('isAuth', hash( 'sha512','true'));
             echo $ret;
         }   else    {
             echo $ret;

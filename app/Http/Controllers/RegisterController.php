@@ -19,10 +19,8 @@ use Illuminate\Routing\Redirector;
 class RegisterController extends Controller
 {
     public function index(Request $request) {
-        if($request->session()->get('isAuth') == 'true')    {
+        if($request->session()->get('isAuth') == hash( 'sha512','true'))    {
             return view('register', ['profileSwitch' => 'true']);
-        }   elseif($request->session()->get('isAuth') == 'false')   {
-            return view('register', ['profileSwitch' => 'false']);
         }   else    {
             return view('register', ['profileSwitch' => 'false']);
         }

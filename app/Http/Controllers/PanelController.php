@@ -20,13 +20,13 @@ class PanelController extends Controller
         $request->session()->put('isAuth', 'false');
     }
 
-    public function serial()    {
+    public function serial(Request $request)    {
         $ud = new UserData();
-        $ud->getSerial();
+        return $ud->getSerial($request);
     }
 
-    private function getUserData()  {
+    private function getUserData(Request $request)  {
         $us = new UserData();
-        return $us->getUserData();
+        return $us->getUserData($request);
     }
 }
