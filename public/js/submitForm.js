@@ -71,10 +71,14 @@ $(function(){
                     appversion: appversion
                 },
                 success: function(data) {
-
+                    if(data == true) {
+                        window.location.href = "/home";
+                    } else  {
+                        alert('Someting went wrong')
+                    }
                 },
                 error: function(jqXHR, textStatus, errorThrown) {
-
+                    alert(errorThrown);
                 }
             });
     });

@@ -15,6 +15,7 @@
     <script src="https://use.fontawesome.com/0fe523447a.js"></script>
     <script src="js/modernizr.custom.69142.js"></script>
     <script src="js/bootstrap.min.js" ></script>
+    <script src="/js/button.js"></script>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     {{ Html::script('js/submitForm.js') }}
 </head>
@@ -25,10 +26,14 @@
             <div class="navbar-header">
                 <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false"><span class="sr-only">Toggle navigation</span><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></button>
                 <a class="navbar-brand page-scroll" href="#page-top">Wizitwebs</a></div>
-            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                @if($profileSwitch == 'false')
+                    <button id="login" type="button" class="btn btn-primary">Login</button>
+                    <button id="register" type="button" class="btn btn-primary">Register</button>
+                @else
+                    <button id="controllpanel" type="button" class="btn btn-primary">Controll panel</button>
+                @endif
+            <div class="collapse navbar-collapse pull-right col-md-8" id="bs-example-navbar-collapse-1">
                 <ul class="nav navbar-nav navbar-right">
-                    <li><a class="page-scroll pull-left" href="/login">{{__('Login')}}</a></li>
-                    <li><a class="page-scroll pull-left" href="/register">{{__('Register')}}</a></li>
                     <li><a class="page-scroll" href="#page-top">{{ __('home.navbar-home') }}</a></li>
                     <li><a class="page-scroll" href="#services">{{ __('home.navbar-service') }}</a></li>
                     <li><a class="page-scroll" href="#port">{{ __('home.mavnar-products') }}</a></li>
@@ -52,33 +57,33 @@
     <div class="col-md-push-1 col-md-10" >
         <div class="col-md-push-1 col-md-10">
             <form>
-                <div class="form-group col-md-4">
+                <div class="form-group col-md-push-2 col-md-8">
                     <label for="email">Email:</label>
                     <input type="text" name="email" id="email" class="form-control"/>
                     <p id="notice" class="col-md-4"></p>
                 </div>
-                <div class="form-group col-md-4">
+                <div class="form-group col-md-push-2 col-md-8">
                     <label for="password">Password:</label>
                     <input type="password" name="password" id="password" class="form-control"/>
                 </div>
-                <div class="form-group col-md-4">
+                <div class="form-group col-md-push-2 col-md-8">
                     <label for="confpassword">Confirm password:</label>
                     <input type="password" name="confpassword" id="confpassword" class="form-control"/>
                     <p id="notice2"></p>
                 </div>
-                <div class="form-group col-md-4">
+                <div class="form-group col-md-push-2 col-md-8">
                     <label for="firstname">Firstname:</label>
                     <input type="text" name="firstname" id="firstname" class="form-control"/>
                 </div>
-                <div class="form-group col-md-4">
+                <div class="form-group col-md-push-2 col-md-8">
                     <label for="lastname">Lastname:</label>
                     <input type="text" name="lastname" id="lastname" class="form-control"/>
                 </div>
-                <div class="form-group col-md-4">
+                <div class="form-group col-md-push-2 col-md-8">
                     <label for="midlename">Middlename:</label>
                     <input type="text" name="midlename" id="midlename" class="form-control"/>
                 </div>
-                <div class="form-group col-md-4">
+                <div class="form-group col-md-push-2 col-md-8">
                     <label for="appversion">Appversion:</label>
                     <select class="form-control" id="appversion">
                         <option name="free">Free</option>
@@ -86,7 +91,7 @@
                         <option name="enteprise">Enteprise</option>
                     </select>
                 </div>
-                <div class="form-group col-md-4">
+                <div class="form-group col-md-push-2 col-md-8">
                     <label for="submit">Submit:</label>
                     <div id="submit" class="form-control">
                         <p>Submit</p>

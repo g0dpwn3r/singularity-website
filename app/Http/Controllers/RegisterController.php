@@ -18,8 +18,14 @@ use Illuminate\Routing\Redirector;
 
 class RegisterController extends Controller
 {
-    public function index() {
-        return view('register');
+    public function index(Request $request) {
+        if($request->session()->get('isAuth') == 'true')    {
+            return view('register', ['profileSwitch' => 'true']);
+        }   elseif($request->session()->get('isAuth') == 'false')   {
+            return view('register', ['profileSwitch' => 'false']);
+        }   else    {
+            return view('register', ['profileSwitch' => 'false']);
+        }
     }
 
     public function register(Request $request)  {

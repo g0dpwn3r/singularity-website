@@ -9,9 +9,12 @@ use Illuminate\Routing\Redirector;
 
 class HomeController extends Controller
 {
-    //
-    public function index() {
-        return view('home');
+    public function index(Request $request) {
+        if($request->session()->get('isAuth') == 'true')    {
+            return view('home', ['profileSwitch' => 'true']);
+        }   else    {
+            return view('home', ['profileSwitch' => 'false']);
+        }
     }
 
     public function store(ContactFormRequest $request) {
