@@ -12,27 +12,3 @@
 */
 
 Route::get('/','HomeController@index');
-
-Route::get('/home','HomeController@index');
-
-Route::get('/register', 'RegisterController@index');
-
-Route::get('/login', 'LoginController@index');
-
-Route::post('/loginForm', 'LoginController@login');
-
-Route::post('/store', [
-    'as' => 'contact_store', 'uses' => 'HomeController@store']
-);
-
-Route::post('/registerForm', 'RegisterController@register');
-
-Route::post('/checkEmail', 'RegisterController@checkemail');
-
-
-
-Route::get('/getSerial', 'PanelController@serial');
-
-Route::get('/logout', 'PanelController@logout');
-
-
