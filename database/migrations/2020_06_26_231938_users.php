@@ -18,6 +18,7 @@ class Users extends Migration
         $table->string('email');
         $table->string('password');
         $table->boolean('active');
+        $table->rememberToken();
         $table->timestamps();
       });
     }

@@ -1,9 +1,62 @@
+.navbar-header {
+  height: 50px;
+  width: 100%;
 
-// Fonts
-@import url("https://fonts.googleapis.com/css?family=Raleway:300,400,600");
+  .navbar-brand {
+    padding: 18px;
+  }
 
-// Variables
-@import "variables";
 
-// Bootstrap
-@import "~bootstrap-sass/assets/stylesheets/bootstrap";
+  #bs-example-navbar-collapse {
+    display: inline-block;
+    padding: 4.5px;
+  }
+
+  .container-fluid  {
+    height: 100%;
+    .form-inline  {
+      position: relative;
+      height: 100%;
+      width: 777px;
+      .form-group {
+        position: relative;
+        width: 75%;
+        height: 100%;
+        padding-top: 3%;
+        margin-top: -5.5px;
+
+        .form-control {
+          position: relative;
+          height: 75%;
+          display: inline block;
+        }
+
+        .btn-primary  {
+          padding: 0px 15px;
+        }
+
+
+
+        .error  {
+          margin: 0px;
+          color: red;
+          font-size: 16px;
+          max-width: 100px;
+
+        }
+      }
+
+      .link-container {
+        width: 75%;
+      }
+    }
+  }
+}
+
+.no-padding {
+    padding: 0 !important;
+}
+
+.error {
+  color: white;
+}

@@ -1,0 +1,25 @@
+<div class="container">
+  <div class="row">
+    <div class="col-md-4"></div>
+    <div class="col-md-4 col-md-offset-">
+        <ul class="list-inline social-buttons">
+          <li><a href=""><i class="fa fa-reddit"></i></a></li>
+          <li><a href="#"><i class="fa fa-twitter"></i></a></li>
+          <li><a href="#"><i class="fa fa-facebook"></i></a></li>
+          <li><a href="#"><i class="fa fa-linkedin"></i></a></li>
+        </ul>
+      </div>
+      <div class="col-md-4"></div>
+  </div>
+</div>
+<br>
+<div class="container">
+  <div class="row">
+    <div class="col-md-3"></div>
+    <div class="col-md-6">
+      <p style="color:#3680C1">{{ __('home.thnx') }}</p>
+      <p style="color:#3680C1">{{ __('home.copyright') }}</p>
+    </div>
+    <div class="col-md-3"></div>
+  </div>
+</div>

@@ -9,11 +9,7 @@ use Illuminate\Routing\Redirector;
 
 class HomeController extends Controller
 {
-    public function index(Request $request) {
-      return view('home');
-    }
-
-    public function store(ContactFormRequest $request) {
-        return Redirect()->action('HomeController@index', ['message' => 'Thanks for contacting us!']);
-    }
+  public function index(Request $request) {
+    return view('home');
+  }
 }

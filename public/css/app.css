@@ -1,0 +1,61 @@
+.navbar-header {
+  height: 50px;
+  width: 100%;
+}
+
+.navbar-header .navbar-brand {
+  padding: 18px;
+}
+
+.navbar-header #bs-example-navbar-collapse {
+  display: inline-block;
+  padding: 4.5px;
+}
+
+.navbar-header .container-fluid {
+  height: 100%;
+}
+
+.navbar-header .container-fluid .form-inline {
+  position: relative;
+  height: 100%;
+  width: 777px;
+}
+
+.navbar-header .container-fluid .form-inline .form-group {
+  position: relative;
+  width: 75%;
+  height: 100%;
+  padding-top: 3%;
+  margin-top: -5.5px;
+}
+
+.navbar-header .container-fluid .form-inline .form-group .form-control {
+  position: relative;
+  height: 75%;
+  display: inline block;
+}
+
+.navbar-header .container-fluid .form-inline .form-group .btn-primary {
+  padding: 0px 15px;
+}
+
+.navbar-header .container-fluid .form-inline .form-group .error {
+  margin: 0px;
+  color: red;
+  font-size: 16px;
+  max-width: 100px;
+}
+
+.navbar-header .container-fluid .form-inline .link-container {
+  width: 75%;
+}
+
+.no-padding {
+  padding: 0 !important;
+}
+
+.error {
+  color: white;
+}
+
