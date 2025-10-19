@@ -1,4 +1,4 @@
-let mix = require('laravel-mix');
+const mix = require('laravel-mix');
 
 /*
  |--------------------------------------------------------------------------
@@ -11,7 +11,21 @@ let mix = require('laravel-mix');
  |
  */
 
-mix.sass('resources/assets/sass/app.scss', 'public/css');
-mix.scripts([
-  'resources/assets/js/home.js'
-], 'public/js/app.js');
+mix.js('resources/assets/js/app.js', 'public/js')
+   .postCss('resources/assets/css/app.css', 'public/css', [
+       require('@tailwindcss/postcss'),
+   ])
+   .options({
+       processCssUrls: false
+   })
+   .webpackConfig({
+       resolve: {
+           fallback: {
+               "buffer": false
+           }
+       }
+   });
+
+if (mix.inProduction()) {
+   mix.version();
+}
